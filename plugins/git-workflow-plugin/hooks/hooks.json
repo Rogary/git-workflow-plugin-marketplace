@@ -1,0 +1,28 @@
+{
+  "description": "Git workflow enforcement hooks: checks project configuration on session start and guards against Git rule violations",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash '${CLAUDE_PLUGIN_ROOT}/hooks/session-start-check.sh'",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash '${CLAUDE_PLUGIN_ROOT}/hooks/pre-tool-git-guard.sh'"
+          }
+        ]
+      }
+    ]
+  }
+}

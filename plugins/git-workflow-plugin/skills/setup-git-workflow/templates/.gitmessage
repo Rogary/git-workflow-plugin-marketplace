@@ -1,0 +1,40 @@
+# Commit Message Template
+# 遵循 Conventional Commits 规范
+
+# <type>(<scope>): <subject> [agent: <agent-id>]
+#
+# Type 类型：
+#   feat:     新功能
+#   fix:      Bug 修复
+#   refactor: 代码重构
+#   test:     测试相关
+#   chore:    维护任务
+#   docs:     文档更新
+#   style:    代码格式（不影响功能）
+#   perf:     性能优化
+#   ci:       CI/CD 配置
+#
+# Scope 范围：
+#   auth, api, cache, db, ui, etc.
+#
+# Subject 主题：
+#   - 使用祈使句，现在时态
+#   - 不要大写首字母
+#   - 不要以句号结尾
+#   - 限制在 50 字符以内
+#
+# Agent ID：
+#   标识提交来源的 Agent
+#
+# 示例：
+#   feat(auth): implement JWT refresh token rotation [agent: backend-dev]
+#   fix(cache): resolve race condition in Redis pool [agent: backend-dev]
+#   refactor(api): extract validation middleware [agent: backend-dev]
+#   test(auth): add integration tests for token expiry [agent: tester]
+#
+# Body（可选）：
+#   详细说明变更的原因和影响
+#
+# Footer（可选）：
+#   关联 Issue: Closes #123
+#   破坏性变更: BREAKING CHANGE: description

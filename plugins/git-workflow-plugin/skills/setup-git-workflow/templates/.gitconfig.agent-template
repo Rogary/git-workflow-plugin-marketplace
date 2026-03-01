@@ -1,0 +1,58 @@
+# Agent Git 配置模板
+# 每个 Agent 应该使用独立的配置
+
+[user]
+  # Agent 身份标识
+  name = Claude Agent [ROLE]
+  email = agent-[role]@project.ai
+  # GPG 签名密钥（可选，用于验证提交来源）
+  # signingkey = YOUR_GPG_KEY
+
+[commit]
+  # 启用 GPG 签名（推荐）
+  # gpgsign = true
+
+  # 提交模板（确保符合 Conventional Commits）
+  template = .gitmessage
+
+[push]
+  # 自动推送到同名远程分支
+  default = current
+  autoSetupRemote = true
+
+[pull]
+  # 使用 rebase 而非 merge
+  rebase = true
+
+[rebase]
+  # rebase 时自动 stash
+  autoStash = true
+
+[branch]
+  # 自动设置上游分支
+  autoSetupMerge = always
+
+[core]
+  # 编辑器配置
+  editor = vim
+
+  # 行尾符处理
+  autocrlf = input
+
+  # 忽略文件权限变更
+  filemode = false
+
+[alias]
+  # 常用别名
+  st = status -sb
+  co = checkout
+  br = branch
+  ci = commit
+  unstage = reset HEAD --
+  last = log -1 HEAD
+  visual = log --graph --oneline --all
+
+  # Agent 专用别名
+  agent-sync = !git fetch origin && git rebase origin/develop
+  agent-push = push -u origin HEAD
+  agent-clean = !git branch --merged | grep -v '\\*\\|main\\|develop' | xargs -n 1 git branch -d

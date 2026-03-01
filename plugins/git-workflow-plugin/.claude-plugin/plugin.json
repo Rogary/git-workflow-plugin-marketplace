@@ -1,0 +1,7 @@
+{
+  "name": "git-workflow-plugin",
+  "description": "Git workflow best practices and multi-agent team setup for Claude Code projects. Includes setup-git-workflow and setup-agent-teams skills with slash commands and automatic hooks.",
+  "author": {
+    "name": "rogary"
+  }
+}

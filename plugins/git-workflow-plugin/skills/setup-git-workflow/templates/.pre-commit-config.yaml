@@ -1,0 +1,60 @@
+# Pre-commit Configuration
+# 在提交前自动执行检查，确保代码质量
+
+repos:
+  # 通用代码检查
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      # 检查文件大小
+      - id: check-added-large-files
+        args: ['--maxkb=1000']
+
+      # 检查合并冲突标记
+      - id: check-merge-conflict
+
+      # 检查 YAML 语法
+      - id: check-yaml
+
+      # 检查 JSON 语法
+      - id: check-json
+
+      # 检查文件末尾换行
+      - id: end-of-file-fixer
+
+      # 移除行尾空格
+      - id: trailing-whitespace
+
+      # 检查私钥文件
+      - id: detect-private-key
+
+  # 密钥扫描
+  - repo: https://github.com/Yelp/detect-secrets
+    rev: v1.5.0
+    hooks:
+      - id: detect-secrets
+        args: ['--baseline', '.secrets.baseline']
+        exclude: package-lock.json
+
+  # Conventional Commits 检查
+  - repo: https://github.com/compilerla/conventional-pre-commit
+    rev: v4.4.0
+    hooks:
+      - id: conventional-pre-commit
+        stages: [commit-msg]
+        args: [--strict]
+
+  # 本地自定义 hooks（需要根据项目调整）
+  # - repo: local
+  #   hooks:
+  #     - id: lint
+  #       name: Run linter
+  #       entry: npm run lint
+  #       language: node
+  #       pass_filenames: false
+  #
+  #     - id: test-unit
+  #       name: Unit tests (fast)
+  #       entry: npm run test:unit
+  #       language: node
+  #       pass_filenames: false

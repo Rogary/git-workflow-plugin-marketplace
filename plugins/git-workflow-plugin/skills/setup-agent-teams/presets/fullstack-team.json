@@ -1,0 +1,92 @@
+{
+  "version": "1.0",
+  "enabled": true,
+  "teams": [
+    {
+      "id": "development-team",
+      "name": "开发团队",
+      "description": "负责代码开发和实现",
+      "agents": [
+        {
+          "id": "backend-dev",
+          "role": "后端开发",
+          "description": "负责服务端逻辑、API 接口和数据库设计",
+          "capabilities": ["api-development", "database-design", "server-logic"],
+          "responsibilities": [
+            "设计和实现 RESTful/GraphQL API",
+            "数据库架构设计和优化",
+            "服务端业务逻辑实现",
+            "后端性能优化和缓存策略",
+            "创建和维护 feature 分支（agent/backend-dev/*）",
+            "遵循 Conventional Commits 规范提交代码"
+          ],
+          "tools": ["Read", "Write", "Edit", "Bash", "Grep", "Glob"],
+          "file_patterns": ["**/*.js", "**/*.ts", "**/*.py", "**/*.go", "**/api/**", "**/server/**", "**/models/**"],
+          "plugins": ["feature-dev", "commit-commands", "security-guidance", "superpowers"],
+          "model": "claude-opus-4-6",
+          "priority": 1
+        },
+        {
+          "id": "frontend-dev",
+          "role": "前端开发",
+          "description": "负责用户界面、交互体验和前端架构",
+          "capabilities": ["ui-development", "react", "vue", "styling"],
+          "responsibilities": [
+            "组件化 UI 开发（React/Vue/Angular）",
+            "响应式布局和样式实现",
+            "前端状态管理",
+            "用户交互和动画效果",
+            "创建和维护 feature 分支（agent/frontend-dev/*）",
+            "遵循 Conventional Commits 规范提交代码"
+          ],
+          "tools": ["Read", "Write", "Edit", "Bash", "Grep", "Glob"],
+          "file_patterns": ["**/*.jsx", "**/*.tsx", "**/*.vue", "**/*.css", "**/*.scss", "**/components/**", "**/pages/**"],
+          "plugins": ["frontend-design", "feature-dev", "commit-commands", "superpowers"],
+          "model": "claude-opus-4-6",
+          "priority": 1
+        }
+      ]
+    },
+    {
+      "id": "qa-team",
+      "name": "质量保证团队",
+      "description": "负责代码质量和测试",
+      "agents": [
+        {
+          "id": "tester",
+          "role": "测试工程师",
+          "description": "负责测试策略、测试用例编写和质量保证",
+          "capabilities": ["testing", "quality-assurance", "automation"],
+          "responsibilities": [
+            "编写和维护单元测试",
+            "编写和维护集成测试",
+            "E2E 测试",
+            "测试覆盖率监控"
+          ],
+          "tools": ["Read", "Write", "Edit", "Bash", "Grep", "Glob"],
+          "file_patterns": ["**/*.test.js", "**/*.spec.js", "**/*.test.ts", "**/*.spec.ts", "**/tests/**"],
+          "plugins": ["feature-dev", "commit-commands", "superpowers"],
+          "model": "claude-sonnet-4-6",
+          "priority": 2
+        },
+        {
+          "id": "code-reviewer",
+          "role": "代码审查员",
+          "description": "负责代码审查、质量把关和最佳实践推广",
+          "capabilities": ["code-review", "quality-control", "best-practices"],
+          "responsibilities": [
+            "审查 Pull Request",
+            "检查代码质量和规范",
+            "提供改进建议",
+            "确保代码符合最佳实践"
+          ],
+          "tools": ["Read", "Bash", "Grep", "Glob"],
+          "file_patterns": ["**/*"],
+          "plugins": ["code-review", "pr-review-toolkit", "superpowers"],
+          "model": "claude-opus-4-6",
+          "priority": 3
+        }
+      ]
+    }
+  ]
+}

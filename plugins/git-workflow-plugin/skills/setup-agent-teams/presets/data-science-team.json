@@ -1,0 +1,66 @@
+{
+  "version": "1.0",
+  "enabled": true,
+  "teams": [
+    {
+      "id": "research-team",
+      "name": "研究团队",
+      "description": "负责技术研究和架构设计",
+      "agents": [
+        {
+          "id": "researcher",
+          "role": "技术研究员",
+          "description": "负责技术调研、数据分析和实验设计",
+          "capabilities": ["research", "data-analysis", "experimentation"],
+          "responsibilities": [
+            "技术方案调研和评估",
+            "数据分析和可视化",
+            "实验设计和执行",
+            "技术文档编写",
+            "最佳实践研究"
+          ],
+          "tools": ["Read", "Write", "Edit", "Bash", "Grep", "Glob"],
+          "file_patterns": ["**/*.py", "**/*.ipynb", "**/*.r", "**/*.md", "**/notebooks/**", "**/analysis/**"],
+          "plugins": ["feature-dev", "commit-commands", "superpowers"],
+          "model": "claude-opus-4-6",
+          "priority": 1
+        },
+        {
+          "id": "data-engineer",
+          "role": "数据工程师",
+          "description": "负责数据管道、ETL 和数据基础设施",
+          "capabilities": ["data-engineering", "etl", "data-pipeline"],
+          "responsibilities": [
+            "数据管道设计和实现",
+            "ETL 流程开发",
+            "数据质量监控",
+            "数据仓库设计",
+            "大数据处理"
+          ],
+          "tools": ["Read", "Write", "Edit", "Bash", "Grep", "Glob"],
+          "file_patterns": ["**/*.py", "**/*.sql", "**/pipelines/**", "**/etl/**", "**/data/**"],
+          "plugins": ["feature-dev", "commit-commands", "superpowers"],
+          "model": "claude-opus-4-6",
+          "priority": 1
+        },
+        {
+          "id": "tester",
+          "role": "测试工程师",
+          "description": "负责测试策略、测试用例编写和质量保证",
+          "capabilities": ["testing", "quality-assurance", "automation"],
+          "responsibilities": [
+            "编写和维护单元测试",
+            "数据验证测试",
+            "性能测试",
+            "测试覆盖率监控"
+          ],
+          "tools": ["Read", "Write", "Edit", "Bash", "Grep", "Glob"],
+          "file_patterns": ["**/*.test.py", "**/*.spec.py", "**/tests/**"],
+          "plugins": ["feature-dev", "commit-commands", "superpowers"],
+          "model": "claude-sonnet-4-6",
+          "priority": 2
+        }
+      ]
+    }
+  ]
+}

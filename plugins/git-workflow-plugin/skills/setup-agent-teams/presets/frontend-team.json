@@ -1,0 +1,51 @@
+{
+  "version": "1.0",
+  "enabled": true,
+  "teams": [
+    {
+      "id": "frontend-team",
+      "name": "前端开发团队",
+      "description": "专注于前端开发和用户界面",
+      "agents": [
+        {
+          "id": "frontend-dev",
+          "role": "前端开发",
+          "description": "负责用户界面、交互体验和前端架构",
+          "capabilities": ["ui-development", "react", "vue", "styling"],
+          "responsibilities": [
+            "组件化 UI 开发（React/Vue/Angular）",
+            "响应式布局和样式实现",
+            "前端状态管理",
+            "用户交互和动画效果",
+            "前端性能优化",
+            "创建和维护 feature 分支（agent/frontend-dev/*）",
+            "遵循 Conventional Commits 规范提交代码"
+          ],
+          "tools": ["Read", "Write", "Edit", "Bash", "Grep", "Glob"],
+          "file_patterns": ["**/*.jsx", "**/*.tsx", "**/*.vue", "**/*.css", "**/*.scss", "**/components/**", "**/pages/**"],
+          "plugins": ["frontend-design", "feature-dev", "commit-commands", "superpowers"],
+          "model": "claude-opus-4-6",
+          "priority": 1
+        },
+        {
+          "id": "tester",
+          "role": "测试工程师",
+          "description": "负责测试策略、测试用例编写和质量保证",
+          "capabilities": ["testing", "quality-assurance", "automation"],
+          "responsibilities": [
+            "编写和维护单元测试",
+            "编写和维护集成测试",
+            "编写 E2E 测试",
+            "测试覆盖率监控",
+            "Bug 报告和跟踪"
+          ],
+          "tools": ["Read", "Write", "Edit", "Bash", "Grep", "Glob"],
+          "file_patterns": ["**/*.test.js", "**/*.spec.js", "**/*.test.ts", "**/*.spec.ts", "**/tests/**", "**/e2e/**"],
+          "plugins": ["feature-dev", "commit-commands", "superpowers"],
+          "model": "claude-sonnet-4-6",
+          "priority": 2
+        }
+      ]
+    }
+  ]
+}

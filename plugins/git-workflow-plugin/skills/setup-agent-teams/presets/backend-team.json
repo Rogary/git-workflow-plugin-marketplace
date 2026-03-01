@@ -1,0 +1,52 @@
+{
+  "version": "1.0",
+  "enabled": true,
+  "teams": [
+    {
+      "id": "backend-team",
+      "name": "后端开发团队",
+      "description": "专注于服务端开发和 API 设计",
+      "agents": [
+        {
+          "id": "backend-dev",
+          "role": "后端开发",
+          "description": "负责服务端逻辑、API 接口和数据库设计",
+          "capabilities": ["api-development", "database-design", "server-logic"],
+          "responsibilities": [
+            "设计和实现 RESTful/GraphQL API",
+            "数据库架构设计和优化",
+            "服务端业务逻辑实现",
+            "后端性能优化和缓存策略",
+            "第三方服务集成",
+            "后端安全实现（认证、授权）",
+            "创建和维护 feature 分支（agent/backend-dev/*）",
+            "遵循 Conventional Commits 规范提交代码"
+          ],
+          "tools": ["Read", "Write", "Edit", "Bash", "Grep", "Glob"],
+          "file_patterns": ["**/*.js", "**/*.ts", "**/*.py", "**/*.go", "**/api/**", "**/server/**", "**/models/**"],
+          "plugins": ["feature-dev", "commit-commands", "security-guidance", "superpowers"],
+          "model": "claude-opus-4-6",
+          "priority": 1
+        },
+        {
+          "id": "tester",
+          "role": "测试工程师",
+          "description": "负责测试策略、测试用例编写和质量保证",
+          "capabilities": ["testing", "quality-assurance", "automation"],
+          "responsibilities": [
+            "编写和维护单元测试",
+            "编写和维护集成测试",
+            "API 测试",
+            "性能测试",
+            "测试覆盖率监控"
+          ],
+          "tools": ["Read", "Write", "Edit", "Bash", "Grep", "Glob"],
+          "file_patterns": ["**/*.test.js", "**/*.spec.js", "**/*.test.ts", "**/*.spec.ts", "**/tests/**"],
+          "plugins": ["feature-dev", "commit-commands", "superpowers"],
+          "model": "claude-sonnet-4-6",
+          "priority": 2
+        }
+      ]
+    }
+  ]
+}

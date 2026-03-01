@@ -1,0 +1,72 @@
+# Agent Teams 项目配置
+
+本项目启用了多代理协作系统。配置文件位于 `.claude/agent-teams-config.json`。
+
+## 配置位置
+
+Agent teams 配置文件应放置在：
+
+1. **项目级配置**（推荐）：`<项目根目录>/.claude/agent-teams-config.json`
+   - 仅对当前项目生效
+   - 可以提交到版本控制，团队共享配置
+
+2. **全局配置**：`~/.claude/.claude/agent-teams-config.json`
+   - 对所有项目生效
+   - 个人全局设置
+
+## 配置说明
+
+当前配置包含 [TEAM_COUNT] 个团队，[AGENT_COUNT] 个专业代理：
+
+[TEAM_DESCRIPTION]
+
+## 使用方式
+
+Claude Code 会自动读取项目根目录下的 `.claude/` 文件夹中的配置文件。
+
+---
+
+# Git 版本管理强制规则
+
+**⚠️ 重要：所有 AI Agent 必须严格遵守以下 Git 操作规则。违反规则将导致操作失败。**
+
+详见 `GIT_WORKFLOW.md` 和 `AI_ENFORCEMENT_GUIDE.md` 获取完整的 Git 工作流指南。
+
+## 快速参考
+
+### 分支命名规范
+**格式**：`agent/<agent-id>/<type>-<description>`
+
+**示例**：
+```bash
+agent/backend-dev/feat-jwt-auth      # ✅ 正确
+agent/frontend-dev/fix-cache-bug     # ✅ 正确
+```
+
+### 提交消息规范
+**格式**：`<type>(<scope>): <subject> [agent: <agent-id>]`
+
+**示例**：
+```bash
+feat(auth): implement JWT token generation [agent: backend-dev]
+fix(cache): resolve Redis connection pool issue [agent: backend-dev]
+```
+
+### 推荐使用的 Skills
+
+- **`/commit`** - 自动生成符合规范的提交消息
+- **`/commit-push-pr`** - 一键完成提交、推送和创建 PR
+- **`/review-pr`** - 审查 PR 是否符合规范
+- **`/using-git-worktrees`** - 使用 worktree 隔离工作
+- **`/brainstorming`** - 开始任何开发工作前先规划
+
+## 📚 参考文档
+
+- **完整工作流指南**：`GIT_WORKFLOW.md`
+- **AI 行为约束规则**：`AI_ENFORCEMENT_GUIDE.md`
+- **Agent 角色说明**：`AGENT_ROLES.md`
+- **Skills 矩阵**：`SKILLS_MATRIX.md`
+
+---
+
+**重要提醒**：这些规则不是建议，而是**强制要求**。每个 AI Agent 在执行任何 Git 操作前，都必须验证是否符合这些规则。
