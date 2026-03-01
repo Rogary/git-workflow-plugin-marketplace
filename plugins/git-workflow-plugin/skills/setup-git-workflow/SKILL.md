@@ -82,8 +82,15 @@ done
 从 Skill 模板目录复制文件到项目根目录：
 
 ```bash
-# 获取 Skill 目录路径
-SKILL_DIR="$HOME/.claude/skills/setup-git-workflow"
+# 获取 Skill 目录路径（优先使用插件安装路径，兼容旧版 skills 目录）
+if [ -n "$CLAUDE_PLUGIN_ROOT" ] && [ -d "$CLAUDE_PLUGIN_ROOT/skills/setup-git-workflow" ]; then
+  SKILL_DIR="$CLAUDE_PLUGIN_ROOT/skills/setup-git-workflow"
+elif [ -d "$HOME/.claude/skills/setup-git-workflow" ]; then
+  SKILL_DIR="$HOME/.claude/skills/setup-git-workflow"
+else
+  echo "❌ 未找到 setup-git-workflow skill 目录"
+  exit 1
+fi
 
 # 复制模板文件
 cp "$SKILL_DIR/templates/.gitignore" .

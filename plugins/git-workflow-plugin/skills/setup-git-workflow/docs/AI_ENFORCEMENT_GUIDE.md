@@ -450,7 +450,7 @@ git commit -m "feat: add config"
 - `GIT_WORKFLOW.md` - 完整工作流指南
 - `setup-git-config.sh` - 快速设置脚本
 - `.pre-commit-config.yaml` - Pre-commit 配置
-- `ClaudeCodeGitBestPractices.html` - 可视化文档
+- `.gitmessage` - Conventional Commits 提交模板
 
 ---
 
