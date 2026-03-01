@@ -65,8 +65,15 @@ allowed-tools: "Read, Write, Edit, Bash, Glob, Grep, AskUserQuestion"
 根据用户选择的项目类型，使用对应的预设配置：
 
 ```bash
-# 获取 Skill 目录路径
-SKILL_DIR="$HOME/.claude/skills/setup-agent-teams"
+# 获取 Skill 目录路径（优先使用插件安装路径，兼容旧版 skills 目录）
+if [ -n "$CLAUDE_PLUGIN_ROOT" ] && [ -d "$CLAUDE_PLUGIN_ROOT/skills/setup-agent-teams" ]; then
+  SKILL_DIR="$CLAUDE_PLUGIN_ROOT/skills/setup-agent-teams"
+elif [ -d "$HOME/.claude/skills/setup-agent-teams" ]; then
+  SKILL_DIR="$HOME/.claude/skills/setup-agent-teams"
+else
+  echo "❌ 未找到 setup-agent-teams skill 目录"
+  exit 1
+fi
 
 # 根据项目类型选择预设
 case "$PROJECT_TYPE" in
